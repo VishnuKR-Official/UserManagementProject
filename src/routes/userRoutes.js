@@ -8,7 +8,6 @@ const userController = require("../controllers/userController");
 router.get("/", userController.showLoginPage);
 router.get("/signup", userController.showSignupPage);
 router.get("/home", userController.showHomePage);
-//test route
-router.get("/test", userController.createTestUser);
+
 //exporting routes to connect in server.js
 module.exports = router;
