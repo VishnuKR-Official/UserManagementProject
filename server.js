@@ -5,9 +5,9 @@ const path = require("path");
 
 //mentioning file db.js is there for connecting mongodb
 const connectDB = require("./src/config/db");
-//mentioning to server there is routes folder and userRoute file in src folder to connect with routes
+//mentioning to server there is routes folder and userRoute,adminRoutes files in src folder to connect with routes
 const userRoutes = require("./src/routes/userRoutes");
-
+const adminRoutes = require("./src/routes/adminRoutes");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -29,6 +29,7 @@ app.use(express.static(path.join(__dirname,"src","public")));
 
 //use the route file
 app.use("/",userRoutes);
+app.use("/admin",adminRoutes);
 
 app.listen(PORT,()=>{
     console.log(`🚀 Server running on port: ${PORT}`);
