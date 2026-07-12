@@ -1,8 +1,8 @@
 const express = require("express");
-const router = express.router();
+const router = express.Router();
 
 //mentioning there is a controller folder
-const adminRoutes = require("../controllers/adminController");
+const adminController = require("../controllers/adminController");
 
 //related controllers allocating to each routes
 router.get("/login", adminController.showAdminLoginPage);
