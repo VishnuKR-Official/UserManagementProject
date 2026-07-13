@@ -14,7 +14,11 @@ const showHomePage = (req, res) => {
 };
 
 //placeholder for signup, login and logout page 
-const signup = (req, res) => {};
+const signup = (req, res) => {
+    console.log(req.body);
+
+    res.send("Signup form received");
+};
 
 const login = (req, res) => {};
 
