@@ -47,7 +47,26 @@ const signup = async (req, res) => {
     res.redirect("/");
 };
 
-const login = (req, res) => { };
+const login = async (req, res) => {
+
+    const { email, password } = req.body;
+
+    const user = await User.findOne({ email });
+
+    if (!user) {
+        return res.send("Invalid email or password");
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+        return res.send("Invalid email or password");
+    }
+
+    req.session.user = user._id;
+
+    res.redirect("/home");
+};
 
 const logout = (req, res) => { };
 
