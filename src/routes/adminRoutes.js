@@ -1,12 +1,15 @@
 const express = require("express");
 const router = express.Router();
 
+//(module import)
 //mentioning there is a controller folder
 const adminController = require("../controllers/adminController");
+////mentioning there is a admin authentication middleware folder 
+const isAdminAuthenticated = require("../middlewares/adminAuthMiddleware");
 
 //related controllers allocating to each routes or Display pages
 router.get("/login", adminController.showAdminLoginPage);
-router.get("/dashboard", adminController.showDashboard);
+router.get("/dashboard", isAdminAuthenticated, adminController.showDashboard);
 
 // Form Submission
 router.post("/login", adminController.login);

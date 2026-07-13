@@ -32,8 +32,19 @@ const login = async (req, res) => {
 
     res.redirect("/admin/dashboard");
 };
+//admin logout logic
+const logout = (req, res) => {
 
-const logout = (req, res) => { };
+    req.session.destroy((err) => {
+
+        if (err) {
+            return res.send("Logout failed");
+        }
+
+        res.redirect("/admin/login");
+    });
+
+};
 //exporting to connect controllers in routes files
 module.exports = {
     showAdminLoginPage,
