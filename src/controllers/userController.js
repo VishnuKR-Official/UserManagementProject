@@ -18,7 +18,7 @@ const showHomePage = (req, res) => {
 
 //placeholder for signup, login and logout page 
 
-//below server - side validation done and updated signup to async
+//below server - side validation done and updated signup to async logic (post sign up logic)
 const signup = async (req, res) => {
     const { name, email, password, confirmPassword } = req.body;
 
@@ -46,7 +46,7 @@ const signup = async (req, res) => {
 
     res.redirect("/");
 };
-
+//post login logic
 const login = async (req, res) => {
 
     const { email, password } = req.body;
@@ -67,7 +67,7 @@ const login = async (req, res) => {
 
     res.redirect("/home");
 };
-
+//logout logic
 const logout = (req, res) => {
 
     req.session.destroy((err) => {

@@ -10,7 +10,7 @@ const connectDB = require("./src/config/db");
 const userRoutes = require("./src/routes/userRoutes");
 const adminRoutes = require("./src/routes/adminRoutes");
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT;
 
 //connecting Database
 connectDB();
@@ -34,6 +34,12 @@ app.use(express.json());
 
 //static file serving 
 app.use(express.static(path.join(__dirname,"src","public")));
+
+//preventing back button access 
+app.use((req, res, next) => {
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    next();
+});
 
 //use the route file
 app.use("/",userRoutes);
