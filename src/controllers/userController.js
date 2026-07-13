@@ -13,7 +13,6 @@ const showSignupPage = (req, res) => {
 };
 //user home logic
 const showHomePage = async (req, res) => {
-    throw new Error("Test Error");
     const user = await User.findById(req.session.user);
     res.render("user/home", { user });
 };
