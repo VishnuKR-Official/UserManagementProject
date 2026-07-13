@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
+const session = require("express-session");
 
 //mentioning file db.js is there for connecting mongodb
 const connectDB = require("./src/config/db");
@@ -13,6 +14,13 @@ const PORT = process.env.PORT || 3000;
 
 //connecting Database
 connectDB();
+
+//configuring session
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false
+}));
 
 //setting view engine
 app.set("view engine","ejs");
