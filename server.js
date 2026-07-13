@@ -9,6 +9,7 @@ const connectDB = require("./src/config/db");
 //mentioning to server there is routes folder and userRoute,adminRoutes files in src folder to connect with routes
 const userRoutes = require("./src/routes/userRoutes");
 const adminRoutes = require("./src/routes/adminRoutes");
+const errorMiddleware = require("./src/middlewares/errorMiddleware");
 const app = express();
 const PORT = process.env.PORT;
 
@@ -44,6 +45,12 @@ app.use((req, res, next) => {
 //use the route file
 app.use("/",userRoutes);
 app.use("/admin",adminRoutes);
+// 404 handler (always last -----The 404 handler must be the last middleware because Express only reaches it if no route matched.)
+app.use((req, res) => {
+    res.status(404).render("error/404");
+});
+
+app.use(errorMiddleware);
 
 app.listen(PORT,()=>{
     console.log(`🚀 Server running on port: ${PORT}`);
