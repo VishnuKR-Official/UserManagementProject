@@ -5,16 +5,15 @@ const router = express.Router();
 const userController = require("../controllers/userController");
 
 //related controllers allocating to each routes and also added post routes
-// Login
+// Display pages
 router.get("/", userController.showLoginPage);
-router.post("/login", userController.login);
-
-// Signup
 router.get("/signup", userController.showSignupPage);
+router.get("/home", userController.showHomePage);
+
+// Form Submission
+router.post("/login", userController.login);
 router.post("/signup", userController.signup);
 
-// Home
-router.get("/home", userController.showHomePage);
 
 // Logout
 router.get("/logout", userController.logout);

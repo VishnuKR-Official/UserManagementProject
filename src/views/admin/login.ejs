@@ -1,16 +1,58 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
 
-    <title>Admin Login</title>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Login</title>
+
+    <link rel="stylesheet" href="/css/auth.css">
 
 </head>
 
 <body>
 
-    <h1>Admin Login</h1>
+    <div class="container">
+
+        <div class="form-card">
+
+            <h1>User Management System</h1>
+
+            <h2>Admin Portal</h2>
+
+            <form action="/admin/login" method="POST">
+
+
+                <div class="input-group">
+
+                    <label>Email</label>
+
+                    <input type="email" name="email" placeholder="Enter your email" required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <input type="password" name="password" placeholder="Enter password" required>
+
+                </div>
+
+              
+
+                <button class="btn">
+                    Admin Login
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </body>
 

@@ -13,12 +13,22 @@ const showHomePage = (req, res) => {
     res.render("user/home");
 };
 
+//placeholder for signup, login and logout page 
+const signup = (req, res) => {};
+
+const login = (req, res) => {};
+
+const logout = (req, res) => {};
+
 
 //exporting to connect controllers in routes files
 module.exports = {
     showLoginPage,
     showSignupPage,
     showHomePage,
-    
+    signup,
+    login,
+    logout
+
 };
 

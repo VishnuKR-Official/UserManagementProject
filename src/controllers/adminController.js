@@ -6,8 +6,16 @@ const showAdminLoginPage = (req, res)=>{
 const showDashboard = (req, res)=>{
     res.render("admin/Dashboard");
 };
+
+//placeholders for login, logout
+
+const login = (req, res) => {};
+
+const logout = (req, res) => {};
 //exporting to connect controllers in routes files
 module.exports = {
     showAdminLoginPage,
-    showDashboard
+    showDashboard,
+    login,
+    logout
 };
