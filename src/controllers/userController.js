@@ -68,7 +68,18 @@ const login = async (req, res) => {
     res.redirect("/home");
 };
 
-const logout = (req, res) => { };
+const logout = (req, res) => {
+
+    req.session.destroy((err) => {
+
+        if (err) {
+            return res.send("Logout failed");
+        }
+
+        res.redirect("/");
+    });
+
+};
 
 
 //exporting to connect controllers in routes files

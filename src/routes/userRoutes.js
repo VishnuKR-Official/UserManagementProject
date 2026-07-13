@@ -3,12 +3,14 @@ const router = express.Router();
 
 //mentioning there is a controller folder
 const userController = require("../controllers/userController");
+//mentioning there is a middleware folder and authMiddleware file or imported the authMiddleware module
+const isAuthenticated = require("../middlewares/authMiddleware");
 
 //related controllers allocating to each routes and also added post routes
 // Display pages
 router.get("/", userController.showLoginPage);
 router.get("/signup", userController.showSignupPage);
-router.get("/home", userController.showHomePage);
+router.get("/home", isAuthenticated,userController.showHomePage);
 
 // Form Submission
 router.post("/login", userController.login);
