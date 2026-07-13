@@ -8,8 +8,16 @@
 <body>
    <h1>Admin Dashboard</h1>
 
+<%# logout set up in Dashboard %>
 <a href="/admin/logout">Logout</a>
 
+<%# adding search box to search users %>
+<form action="/admin/dashboard" method="GET">
+    <input type="text" name="search" placeholder="Search user">
+    <button type="submit">Search</button>
+</form>
+
+<%# user listing in a table %>
 <table border="1">
     <tr>
         <th>Name</th>

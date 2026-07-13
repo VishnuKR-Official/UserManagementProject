@@ -7,7 +7,12 @@ const showAdminLoginPage = (req, res) => {
 };
 //admin dashboard fetching logic
 const showDashboard = async(req, res) => {
-       const users = await User.find({ role: "user" });
+     const search = req.query.search || "";
+
+    const users = await User.find({
+        role: "user",
+        name: { $regex: search, $options: "i" }
+    });
     res.render("admin/Dashboard", { users });
 };
 
