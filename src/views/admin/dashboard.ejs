@@ -1,39 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
 </head>
+
 <body>
-   <h1>Admin Dashboard</h1>
+    <h1>Admin Dashboard</h1>
 
-<%# add new user set up in Dashboard %>
-<a href="/admin/add-user">Add New User</a>
+    <%# add new user set up in Dashboard %>
+        <a href="/admin/add-user">Add New User</a>
 
-<%# logout set up in Dashboard %>
-<a href="/admin/logout">Logout</a>
+        <%# logout set up in Dashboard %>
+            <a href="/admin/logout">Logout</a>
 
-<%# adding search box to search users %>
-<form action="/admin/dashboard" method="GET">
-    <input type="text" name="search" placeholder="Search user">
-    <button type="submit">Search</button>
-</form>
+            <%# adding search box to search users %>
+                <form action="/admin/dashboard" method="GET">
+                    <input type="text" name="search" placeholder="Search user">
+                    <button type="submit">Search</button>
+                </form>
 
-<%# user listing in a table %>
-<table border="1">
-    <tr>
-        <th>Name</th>
-        <th>Email</th>
-    </tr>
+                <%# user listing in a table %>
+                    <table border="1">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                        </tr>
 
-    <% users.forEach(user => { %>
-        <tr>
-            <td><%= user.name %></td>
-            <td><%= user.email %></td>
-        </tr>
-    <% }) %>
+                        <% users.forEach(user=> { %>
+                            <tr>
+                              
+                                <td>
+                                    <%= user.name %>
+                                </td>
+                                <td>
+                                    <%= user.email %>
+                                </td>
 
-</table>
+                                  <td>
+                                    <a href="/admin/edit-user/<%= user._id %>">Edit</a>
+                                </td>
+                            </tr>
+                            <% }) %>
+
+                    </table>
 </body>
+
 </html>

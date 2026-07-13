@@ -40,6 +40,11 @@ const addUser = async (req, res) => {
     res.redirect("/admin/dashboard");
 };
 
+//user edit or update logics
+const showEditUserPage = (req, res) => {};
+
+const updateUser = (req, res) => {};
+
 // login logic of admin
 
 const login = async (req, res) => {
@@ -82,6 +87,8 @@ module.exports = {
     showDashboard,
     showAddUserPage,
     addUser,
+    showEditUserPage,
+    updateUser,
     login,
     logout
 
