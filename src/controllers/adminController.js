@@ -1,17 +1,39 @@
+const User = require("../models/userModels");
+const bcrypt = require("bcrypt");
+
 //admin login page template fetching logic
-const showAdminLoginPage = (req, res)=>{
+const showAdminLoginPage = (req, res) => {
     res.render("admin/login");
 };
 //admin dashboard fetching logic
-const showDashboard = (req, res)=>{
+const showDashboard = (req, res) => {
     res.render("admin/Dashboard");
 };
 
-//placeholders for login, logout
+// login logic of admin
 
-const login = (req, res) => {};
+const login = async (req, res) => {
 
-const logout = (req, res) => {};
+    const { email, password } = req.body;
+
+    const admin = await User.findOne({ email, role: "admin" });
+    console.log(admin);
+    if (!admin) {
+        return res.send("Invalid Admin");
+    }
+
+    const isMatch = await bcrypt.compare(password, admin.password);
+
+    if (!isMatch) {
+        return res.send("Invalid Admin");
+    }
+
+    req.session.admin = admin._id;
+
+    res.redirect("/admin/dashboard");
+};
+
+const logout = (req, res) => { };
 //exporting to connect controllers in routes files
 module.exports = {
     showAdminLoginPage,
