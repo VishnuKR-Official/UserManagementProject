@@ -1,4 +1,4 @@
-const express = require ( "express");
+const express = require("express");
 const router = express.Router();
 
 //mentioning there is a controller folder
@@ -10,7 +10,7 @@ const isAuthenticated = require("../middlewares/authMiddleware");
 // Display pages
 router.get("/", userController.showLoginPage);
 router.get("/signup", userController.showSignupPage);
-router.get("/home", isAuthenticated,userController.showHomePage);
+router.get("/home", isAuthenticated, userController.showHomePage);
 
 // Form Submission
 router.post("/login", userController.login);

@@ -24,17 +24,17 @@ app.use(session({
 }));
 
 //setting view engine
-app.set("view engine","ejs");
-app.set("views", path.join(__dirname,"src", "views"));
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "src", "views"));
 
 //setting built in middleware for form data parsing
-app.use(express.urlencoded({extended:true}));
+app.use(express.urlencoded({ extended: true }));
 
 //json parsing built in middleware if may be in future required to send json data or built APIs
 app.use(express.json());
 
 //static file serving 
-app.use(express.static(path.join(__dirname,"src","public")));
+app.use(express.static(path.join(__dirname, "src", "public")));
 
 //preventing back button access 
 app.use((req, res, next) => {
@@ -43,8 +43,8 @@ app.use((req, res, next) => {
 });
 
 //use the route file
-app.use("/",userRoutes);
-app.use("/admin",adminRoutes);
+app.use("/", userRoutes);
+app.use("/admin", adminRoutes);
 // 404 handler (always last -----The 404 handler must be the last middleware because Express only reaches it if no route matched.)
 app.use((req, res) => {
     res.status(404).render("error/404");
@@ -52,6 +52,6 @@ app.use((req, res) => {
 
 app.use(errorMiddleware);
 
-app.listen(PORT,()=>{
+app.listen(PORT, () => {
     console.log(`🚀 Server running on port: ${PORT}`);
 });

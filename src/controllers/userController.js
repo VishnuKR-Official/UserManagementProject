@@ -30,7 +30,7 @@ const signup = async (req, res) => {
     if (password !== confirmPassword) {
         return res.send("Passwords do not match");
     }
-//Checking if the email already exists
+    //Checking if the email already exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
         return res.send("Email already registered");
