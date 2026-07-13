@@ -25,5 +25,8 @@ router.post("/add-user", isAdminAuthenticated, adminController.addUser);
 router.get("/edit-user/:id", isAdminAuthenticated, adminController.showEditUserPage);
 router.post("/edit-user/:id", isAdminAuthenticated, adminController.updateUser);
 
+//adding user delete routes
+router.get("/delete-user/:id", isAdminAuthenticated, adminController.deleteUser);
+
 //exporting routes to connect in server.js
 module.exports = router;

@@ -40,10 +40,37 @@ const addUser = async (req, res) => {
     res.redirect("/admin/dashboard");
 };
 
-//user edit or update logics
-const showEditUserPage = (req, res) => {};
+//get user edit or update logics
+const showEditUserPage = async (req, res) => {
 
-const updateUser = (req, res) => {};
+    const user = await User.findById(req.params.id);
+
+    res.render("admin/editUser", { user });
+};
+
+//post userEditPage logic
+const updateUser = async (req, res) => {
+
+    const { name, email, password } = req.body;
+
+    const updateData = { name, email };
+
+    if (password) {
+        updateData.password = await bcrypt.hash(password, 10);
+    }
+
+    await User.findByIdAndUpdate(req.params.id, updateData);
+
+    res.redirect("/admin/dashboard");
+};
+
+//user delete logic
+const deleteUser = async (req, res) => {
+
+    await User.findByIdAndDelete(req.params.id);
+
+    res.redirect("/admin/dashboard");
+};
 
 // login logic of admin
 
@@ -89,6 +116,7 @@ module.exports = {
     addUser,
     showEditUserPage,
     updateUser,
+    deleteUser,
     login,
     logout
 

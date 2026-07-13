@@ -31,17 +31,24 @@
 
                         <% users.forEach(user=> { %>
                             <tr>
-                              
+
                                 <td>
                                     <%= user.name %>
                                 </td>
                                 <td>
                                     <%= user.email %>
                                 </td>
-
-                                  <td>
-                                    <a href="/admin/edit-user/<%= user._id %>">Edit</a>
-                                </td>
+                                <%# adding edit button%>
+                                    <td>
+                                        <a href="/admin/edit-user/<%= user._id %>">Edit</a>
+                                    </td>
+                                    <%# adding delete button%>
+                                        <td>
+                                            <a href="/admin/delete-user/<%= user._id %>"
+                                                onclick="return confirm('Delete this user?')">
+                                                Delete
+                                            </a>
+                                        </td>
                             </tr>
                             <% }) %>
 
