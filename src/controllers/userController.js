@@ -12,8 +12,9 @@ const showSignupPage = (req, res) => {
     res.render("user/signup");
 };
 //user home logic
-const showHomePage = (req, res) => {
-    res.render("user/home");
+const showHomePage = async (req, res) => {
+    const user = await User.findById(req.session.user);
+    res.render("user/home", { user });
 };
 
 //placeholder for signup, login and logout page 

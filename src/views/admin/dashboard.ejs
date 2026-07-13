@@ -5,54 +5,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 
 <body>
-    <h1>Admin Dashboard</h1>
 
-    <%# add new user set up in Dashboard %>
-        <a href="/admin/add-user">Add New User</a>
+    <header>
+        <h1>Admin Dashboard</h1>
 
-        <%# logout set up in Dashboard %>
-            <a href="/admin/logout">Logout</a>
+        <a href="/admin/add-user">Add User</a>
 
-            <%# adding search box to search users %>
-                <form action="/admin/dashboard" method="GET">
-                    <input type="text" name="search" placeholder="Search user">
-                    <button type="submit">Search</button>
-                </form>
+        <form action="/admin/dashboard" method="GET">
+            <input type="text" name="search" placeholder="Search user">
+            <button type="submit">Search</button>
+        </form>
 
-                <%# user listing in a table %>
-                    <table border="1">
-                        <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                        </tr>
+        <a href="/admin/logout">Logout</a>
+    </header>
 
-                        <% users.forEach(user=> { %>
-                            <tr>
+    <%# user listing in a table %>
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
 
-                                <td>
-                                    <%= user.name %>
-                                </td>
-                                <td>
-                                    <%= user.email %>
-                                </td>
-                                <%# adding edit button%>
-                                    <td>
-                                        <a href="/admin/edit-user/<%= user._id %>">Edit</a>
-                                    </td>
-                                    <%# adding delete button%>
-                                        <td>
-                                            <a href="/admin/delete-user/<%= user._id %>"
-                                                onclick="return confirm('Delete this user?')">
-                                                Delete
-                                            </a>
-                                        </td>
-                            </tr>
-                            <% }) %>
+            <% users.forEach(user=> { %>
+                <tr>
 
-                    </table>
+                    <td>
+                        <%= user.name %>
+                    </td>
+                    <td>
+                        <%= user.email %>
+                    </td>
+                    <%# adding edit and delete button in a single cell %>
+                        <td>
+                            <a href="/admin/edit-user/<%= user._id %>">Edit</a>
+                            |
+                            <a href="/admin/delete-user/<%= user._id %>" onclick="return confirm('Delete this user?')">
+                                Delete
+                            </a>
+                        </td>
+                </tr>
+                <% }) %>
+
+        </table>
 </body>
 
 </html>

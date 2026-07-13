@@ -1,0 +1,58 @@
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:#2c3e50;
+    color:white;
+}
+
+header a{
+    text-decoration:none;
+    color:white;
+    background:#3498db;
+    padding:8px 15px;
+    border-radius:5px;
+}
+
+form input{
+    padding:8px;
+}
+
+form button{
+    padding:8px 12px;
+    cursor:pointer;
+}
+
+table{
+    width:90%;
+    margin:30px auto;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#34495e;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f8f8f8;
+}
+
+td a{
+    text-decoration:none;
+    margin:0 5px;
+}

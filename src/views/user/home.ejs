@@ -3,15 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>User Home</title>
+
+    <link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
-    <h1>Welcome Home</h1>
-    
-<p>User Login Successful.</p>
 
-<a href="/logout">Logout</a>
+    <nav class="navbar">
+        <h2>User Management System</h2>
+
+        <a href="/logout" class="logout-btn">Logout</a>
+    </nav>
+
+    <main class="hero">
+
+        <div class="card">
+
+          <h1>Welcome, <%= user.name %> 👋</h1>
+
+            <p>
+                You have successfully logged in to the User Management System.
+            </p>
+
+            <p>
+                This project demonstrates a complete authentication and user
+                management workflow using Node.js, Express.js, MongoDB,
+                EJS, Sessions, Cookies, Authentication Middleware,
+                and Role-Based Access Control.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <h3>🔐 Secure Login</h3>
+                    <p>Password hashing using bcrypt.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>👤 User Authentication</h3>
+                    <p>Protected routes using sessions.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>🛡️ Admin Panel</h3>
+                    <p>Manage users with complete CRUD operations.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
 </body>
 </html>
-
-
