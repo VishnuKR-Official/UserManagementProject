@@ -23,42 +23,54 @@
 
             <h2>Update User</h2>
 
-            <form action="/admin/edit-user/<%= user._id %>" method="POST">
+            <% if (error) { %>
+                <p class="error-message">
+                    <%= error %>
+                </p>
+                <% } %>
 
-                <div class="input-group">
+                    <form action="/admin/edit-user/<%= user._id %>" method="POST">
 
-                    <label>Full Name</label>
+                        <div class="input-group">
 
-                    <input type="text" name="name" value="<%= user.name %>" required>
+                            <label>Full Name</label>
 
-                </div>
+                            <input type="text" name="name" value="<%= user.name %>" required>
 
-                <div class="input-group">
+                        </div>
 
-                    <label>Email</label>
+                        <div class="input-group">
 
-                    <input type="email" name="email" value="<%= user.email %>" required>
+                            <label>Email</label>
 
-                </div>
+                            <input type="email" name="email" value="<%= user.email %>" required>
 
-                <div class="input-group">
+                        </div>
 
-                    <label>Password</label>
+                        <div class="input-group">
 
-                    <input type="password" name="password" placeholder="Enter new password">
+                            <label>Password</label>
 
-                </div>
+                            <div class="password-box">
+                                <input type="password" id="password" name="password" placeholder="Enter new password">
+
+                                <span class="toggle-password" onclick="togglePassword()">👁</span>
+                            </div>
+
+                        </div>
 
 
-                <button class="btn">
-                    Update User
-                </button>
+                        <button class="btn">
+                            Update User
+                        </button>
 
-            </form>
+                    </form>
 
         </div>
 
     </div>
+
+    <script src="/js/passwordToggle.js"></script>
 
 </body>
 

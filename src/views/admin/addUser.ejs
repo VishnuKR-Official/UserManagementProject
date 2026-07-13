@@ -23,42 +23,55 @@
 
             <h2>Add New User</h2>
 
-            <form action="/admin/add-user" method="POST">
+            <% if (error) { %>
+                <p class="error-message">
+                    <%= error %>
+                </p>
+                <% } %>
 
-                <div class="input-group">
+                    <form action="/admin/add-user" method="POST">
 
-                    <label>Full Name</label>
+                        <div class="input-group">
 
-                    <input type="text" name="name" placeholder="Enter your full name" required>
+                            <label>Full Name</label>
 
-                </div>
+                            <input type="text" name="name" placeholder="Enter your full name" required>
 
-                <div class="input-group">
+                        </div>
 
-                    <label>Email</label>
+                        <div class="input-group">
 
-                    <input type="email" name="email" placeholder="Enter your email" required>
+                            <label>Email</label>
 
-                </div>
+                            <input type="email" name="email" placeholder="Enter your email" required>
 
-                <div class="input-group">
+                        </div>
 
-                    <label>Password</label>
+                        <div class="input-group">
 
-                    <input type="password" name="password" placeholder="Enter password" required>
+                            <label>Password</label>
 
-                </div>
+                            <div class="password-box">
+                                <input type="password" id="password" name="password" placeholder="Enter password"
+                                    required>
+
+                                <span class="toggle-password" onclick="togglePassword()">👁</span>
+                            </div>
+
+                        </div>
 
 
-                <button class="btn">
-                    Add User
-                </button>
+                        <button class="btn">
+                            Add User
+                        </button>
 
-            </form>
+                    </form>
 
         </div>
 
     </div>
+
+    <script src="/js/passwordToggle.js"></script>
 
 </body>
 

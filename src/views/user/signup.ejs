@@ -23,57 +23,76 @@
 
             <h2>Create Your Account</h2>
 
-            <form action="/signup" method="POST">
 
-                <div class="input-group">
+            <% if (error) { %>
+                <p class="error-message">
+                    <%= error %>
+                </p>
+                <% } %>
 
-                    <label>Full Name</label>
+                    <form action="/signup" method="POST">
 
-                    <input type="text" name="name" placeholder="Enter your full name" required>
+                        <div class="input-group">
 
-                </div>
+                            <label>Full Name</label>
 
-                <div class="input-group">
+                            <input type="text" name="name" placeholder="Enter your full name" required>
 
-                    <label>Email</label>
+                        </div>
 
-                    <input type="email" name="email" placeholder="Enter your email" required>
+                        <div class="input-group">
 
-                </div>
+                            <label>Email</label>
 
-                <div class="input-group">
+                            <input type="email" name="email" placeholder="Enter your email" required>
 
-                    <label>Password</label>
+                        </div>
 
-                    <input type="password" name="password" placeholder="Enter password" required>
+                        <div class="input-group">
 
-                </div>
+                            <label>Password</label>
 
-                <div class="input-group">
+                            <div class="password-box">
+                                <input type="password" id="password" name="password" placeholder="Enter password"
+                                    required>
 
-                    <label>Confirm Password</label>
+                                <span class="toggle-password" onclick="togglePassword()">👁</span>
+                            </div>
 
-                    <input type="password" name="confirmPassword" placeholder="Confirm password" required>
+                        </div>
 
-                </div>
+                        <div class="input-group">
 
-                <button class="btn">
-                    Sign Up
-                </button>
+                            <label>Confirm Password</label>
 
-            </form>
+                           <div class="password-box">
+                                <input type="password" id="password" name="password" placeholder="Enter new password">
 
-            <p>
+                                <span class="toggle-password" onclick="togglePassword()">👁</span>
+                            </div>
 
-                Already have an account?
+                        </div>
+                        </div>
 
-                <a href="/">Login</a>
+                        <button class="btn">
+                            Sign Up
+                        </button>
 
-            </p>
+                    </form>
+
+                    <p>
+
+                        Already have an account?
+
+                        <a href="/">Login</a>
+
+                    </p>
 
         </div>
 
     </div>
+
+    <script src="/js/passwordToggle.js"></script>
 
 </body>
 

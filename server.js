@@ -38,6 +38,7 @@ app.use(express.static(path.join(__dirname, "src", "public")));
 
 //preventing back button access 
 app.use((req, res, next) => {
+    res.locals.error = null;
     res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
     next();
 });

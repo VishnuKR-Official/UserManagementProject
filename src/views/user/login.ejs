@@ -23,44 +23,57 @@
 
             <h2>Welcome Back...!</h2>
 
-            <form action="/login" method="POST">
+            <% if (error) { %>
+                <p class="error-message">
+                    <%= error %>
+                </p>
+                <% } %>
+
+                    <form action="/login" method="POST">
 
 
-                <div class="input-group">
+                        <div class="input-group">
 
-                    <label>Email</label>
+                            <label>Email</label>
 
-                    <input type="email" name="email" placeholder="Enter your email" required>
+                            <input type="email" name="email" placeholder="Enter your email" required>
 
-                </div>
+                        </div>
 
-                <div class="input-group">
+                        <div class="input-group">
 
-                    <label>Password</label>
+                            <label>Password</label>
 
-                    <input type="password" name="password" placeholder="Enter password" required>
+                            <div class="password-box">
+                                <input type="password" id="password" name="password" placeholder="Enter password"
+                                    required>
 
-                </div>
+                                <span class="toggle-password" onclick="togglePassword()">👁</span>
+                            </div>
+
+                        </div>
 
 
 
-                <button class="btn">
-                    Login
-                </button>
+                        <button class="btn">
+                            Login
+                        </button>
 
-            </form>
+                    </form>
 
-            <p>
+                    <p>
 
-                Don't have an account?
+                        Don't have an account?
 
-                <a href="/signup">Sign Up</a>
+                        <a href="/signup">Sign Up</a>
 
-            </p>
+                    </p>
 
         </div>
 
     </div>
+
+    <script src="/js/passwordToggle.js"></script>
 
 </body>
 
