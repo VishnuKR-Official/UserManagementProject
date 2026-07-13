@@ -79,17 +79,16 @@ const login = async (req, res) => {
     const { email, password } = req.body;
 
     const admin = await User.findOne({ email, role: "admin" });
-    console.log(admin);
-    if (!admin) {
-        return res.send("Invalid Admin");
-    }
+   
+   if (!admin) {
+    return res.status(403).render("error/unauthorized");
+}
 
     const isMatch = await bcrypt.compare(password, admin.password);
 
     if (!isMatch) {
-        return res.send("Invalid Admin");
+       return res.status(403).render("error/unauthorized");
     }
-
     req.session.admin = admin._id;
 
     res.redirect("/admin/dashboard");
