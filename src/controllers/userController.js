@@ -14,10 +14,27 @@ const showHomePage = (req, res) => {
 };
 
 //placeholder for signup, login and logout page 
-const signup = (req, res) => {
+//below server - side validation done and updated signup to async
+const signup = async(req, res) => {
+    const { name, email, password, confirmPassword } = req.body;
+
+    if (!name || !email || !password || !confirmPassword) {
+        return res.send("All fields are required");
+    }
+
+    if (password !== confirmPassword) {
+        return res.send("Passwords do not match");
+    }
+
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+        return res.send("Email already registered");
+    }
+    res.send("Email is available");
+
     console.log(req.body);
 
-    res.send("Signup form received");
+    res.send("Validation Passed");
 };
 
 const login = (req, res) => {};
