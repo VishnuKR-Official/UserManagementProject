@@ -16,6 +16,30 @@ const showDashboard = async(req, res) => {
     res.render("admin/Dashboard", { users });
 };
 
+//controller for adding new user by admin (new user adding business logic)
+const showAddUserPage = (req, res) => {
+    res.render("admin/addUser");
+};
+//post add user page logic place holder
+const addUser = async (req, res) => {
+    const { name, email, password } = req.body;
+    if (!name || !email || !password) {
+        return res.send("All fields are required");
+    }
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+        return res.send("Email already exists");
+    }
+    const hashedPassword = await bcrypt.hash(password, 10);
+    await User.create({
+        name,
+        email,
+        password: hashedPassword,
+        role: "user"
+    });
+    res.redirect("/admin/dashboard");
+};
+
 // login logic of admin
 
 const login = async (req, res) => {
@@ -38,6 +62,7 @@ const login = async (req, res) => {
 
     res.redirect("/admin/dashboard");
 };
+
 //admin logout logic
 const logout = (req, res) => {
 
@@ -55,6 +80,9 @@ const logout = (req, res) => {
 module.exports = {
     showAdminLoginPage,
     showDashboard,
+    showAddUserPage,
+    addUser,
     login,
     logout
+
 };

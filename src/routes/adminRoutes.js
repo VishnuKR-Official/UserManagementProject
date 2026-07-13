@@ -17,5 +17,9 @@ router.post("/login", adminController.login);
 // Logout
 router.get("/logout", adminController.logout);
 
+// routes for page add new user
+router.get("/add-user", isAdminAuthenticated, adminController.showAddUserPage);
+router.post("/add-user", isAdminAuthenticated, adminController.addUser);
+
 //exporting routes to connect in server.js
 module.exports = router;
