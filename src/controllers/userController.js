@@ -53,19 +53,23 @@ const login = async (req, res) => {
     const { email, password } = req.body;
 
     const user = await User.findOne({ email });
-
+    if (user && user.isBlocked) {
+        return res.render("user/login", {
+            error: "Your account has been blocked by the administrator."
+        });
+    }
     if (!user) {
-       return res.render("user/login", {
-    error: "Invalid email or password"
-});
+        return res.render("user/login", {
+            error: "Invalid email or password"
+        });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
-       return res.render("user/login", {
-    error: "Invalid email or password"
-});
+        return res.render("user/login", {
+            error: "Invalid email or password"
+        });
     }
 
     req.session.user = user._id;

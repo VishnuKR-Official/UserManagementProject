@@ -3,6 +3,8 @@ require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const session = require("express-session");
+//for using put and delete http methods
+const methodOverride = require("method-override");
 
 //mentioning file db.js is there for connecting mongodb
 const connectDB = require("./src/config/db");
@@ -27,8 +29,11 @@ app.use(session({
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "src", "views"));
 
+
 //setting built in middleware for form data parsing
 app.use(express.urlencoded({ extended: true }));
+//for using put and delete http methods
+app.use(methodOverride("_method"));
 
 //json parsing built in middleware if may be in future required to send json data or built APIs
 app.use(express.json());

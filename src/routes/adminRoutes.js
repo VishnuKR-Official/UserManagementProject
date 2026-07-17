@@ -23,10 +23,22 @@ router.post("/add-user", isAdminAuthenticated, adminController.addUser);
 
 //user edit or update routes
 router.get("/edit-user/:id", isAdminAuthenticated, adminController.showEditUserPage);
-router.post("/edit-user/:id", isAdminAuthenticated, adminController.updateUser);
+router.put("/edit-user/:id", isAdminAuthenticated, adminController.updateUser);
 
 //adding user delete routes
-router.get("/delete-user/:id", isAdminAuthenticated, adminController.deleteUser);
+router.delete("/delete-user/:id",isAdminAuthenticated, adminController.deleteUser);
+//user blocking and unblocking 
+router.get(
+    "/block-user/:id",
+    isAdminAuthenticated,
+    adminController.blockUser
+);
+
+router.get(
+    "/unblock-user/:id",
+    isAdminAuthenticated,
+    adminController.unblockUser
+);
 
 //exporting routes to connect in server.js
 module.exports = router;

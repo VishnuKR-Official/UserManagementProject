@@ -72,6 +72,26 @@ const deleteUser = async (req, res) => {
     res.redirect("/admin/dashboard");
 };
 
+//blocking and unblocking user
+
+const blockUser = async (req, res) => {
+
+    await User.findByIdAndUpdate(req.params.id, {
+        isBlocked: true
+    });
+
+    res.redirect("/admin/dashboard");
+};
+
+const unblockUser = async (req, res) => {
+
+    await User.findByIdAndUpdate(req.params.id, {
+        isBlocked: false
+    });
+
+    res.redirect("/admin/dashboard");
+};
+
 // login logic of admin
 
 const login = async (req, res) => {
@@ -79,15 +99,15 @@ const login = async (req, res) => {
     const { email, password } = req.body;
 
     const admin = await User.findOne({ email, role: "admin" });
-   
-   if (!admin) {
-    return res.status(403).render("error/unauthorized");
-}
+
+    if (!admin) {
+        return res.status(403).render("error/unauthorized");
+    }
 
     const isMatch = await bcrypt.compare(password, admin.password);
 
     if (!isMatch) {
-       return res.status(403).render("error/unauthorized");
+        return res.status(403).render("error/unauthorized");
     }
     req.session.admin = admin._id;
 
@@ -116,6 +136,8 @@ module.exports = {
     showEditUserPage,
     updateUser,
     deleteUser,
+    blockUser,
+    unblockUser,
     login,
     logout
 

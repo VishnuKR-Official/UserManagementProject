@@ -1,7 +1,7 @@
-function togglePassword() {
 
-    const password = document.getElementById("password");
+function togglePassword(id) {
 
-    password.type =
-        password.type === "password" ? "text" : "password";
+    const input = document.getElementById(id);
+
+    input.type = input.type === "password" ? "text" : "password";
 }
