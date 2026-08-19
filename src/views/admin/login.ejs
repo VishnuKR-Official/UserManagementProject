@@ -7,7 +7,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>User Login</title>
+    <title>Admin Login</title>
 
     <link rel="stylesheet" href="/css/auth.css">
 
@@ -66,6 +66,14 @@
     </div>
 
    <script src="/js/passwordToggle.js"></script>
+   <script>
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+            window.location.replace("/admin/login");
+        }
+    });
+</script>
+
 
 </body>
 

@@ -12,9 +12,20 @@ router.get("/", userController.showLoginPage);
 router.get("/signup", userController.showSignupPage);
 router.get("/home", isAuthenticated, userController.showHomePage);
 
+router.get("/blocked", (req, res) => {
+    res.render("error/blocked");
+});
+
+router.get(
+    "/check-status",
+    userController.checkUserStatus
+);
+
+
 // Form Submission
 router.post("/login", userController.login);
 router.post("/signup", userController.signup);
+
 
 
 // Logout

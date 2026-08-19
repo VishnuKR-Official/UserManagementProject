@@ -3,7 +3,18 @@ const bcrypt = require("bcrypt");
 
 //admin login page template fetching logic
 const showAdminLoginPage = (req, res) => {
-    res.render("admin/login");
+
+    // Admin is already logged in
+    if (req.session.admin) {
+        return res.redirect("/admin/dashboard");
+    }
+
+    res.set(
+        "Cache-Control",
+        "no-store, no-cache, must-revalidate, private"
+    );
+
+    res.render("admin/login", { error: null });
 };
 //admin dashboard fetching logic
 const showDashboard = async (req, res) => {
@@ -13,7 +24,10 @@ const showDashboard = async (req, res) => {
         role: "user",
         name: { $regex: search, $options: "i" }
     });
-    res.render("admin/Dashboard", { users });
+   res.render("admin/Dashboard", {
+    users,
+    search
+});
 };
 
 //controller for adding new user by admin (new user adding business logic)
@@ -95,7 +109,7 @@ const unblockUser = async (req, res) => {
 // login logic of admin
 
 const login = async (req, res) => {
-
+ res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
     const { email, password } = req.body;
 
     const admin = await User.findOne({ email, role: "admin" });
@@ -110,7 +124,6 @@ const login = async (req, res) => {
         return res.status(403).render("error/unauthorized");
     }
     req.session.admin = admin._id;
-
     res.redirect("/admin/dashboard");
 };
 

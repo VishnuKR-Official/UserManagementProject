@@ -57,6 +57,35 @@
 
     </main>
 
+   <script>
+
+    setInterval(async () => {
+
+        try {
+
+            const response = await fetch("/check-status");
+
+            const data = await response.json();
+
+            if (response.status === 403 && data.blocked) {
+
+                alert(data.message);
+
+                window.location.href = "/";
+
+            }
+
+        } catch (error) {
+
+            console.error("Status check failed:", error);
+
+        }
+
+    }, 3000);
+
+</script>
+
+
 </body>
 
 </html>

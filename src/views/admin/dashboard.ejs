@@ -14,11 +14,28 @@
         <h1>Admin Dashboard</h1>
 
         <a href="/admin/add-user">Add User</a>
+        <% if (search) { %>
 
-        <form action="/admin/dashboard" method="GET">
-            <input type="text" name="search" placeholder="Search user">
-            <button type="submit">Search</button>
-        </form>
+    <a href="/admin/dashboard" class="all-users-btn">
+        All Users
+    </a>
+
+<% } %>
+
+<form action="/admin/dashboard" method="GET">
+
+    <input
+        type="text"
+        name="search"
+        value="<%= search %>"
+        placeholder="Search user"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
 
         <a href="/admin/logout">Logout</a>
     </header>

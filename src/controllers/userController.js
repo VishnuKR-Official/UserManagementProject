@@ -5,7 +5,18 @@ const User = require("../models/userModels");
 
 //user login logic
 const showLoginPage = (req, res) => {
-    res.render("user/login");
+
+    // User is already logged in
+    if (req.session.user) {
+        return res.redirect("/home");
+    }
+
+    res.set(
+        "Cache-Control",
+        "no-store, no-cache, must-revalidate, private"
+    );
+
+    res.render("user/login", { error: null });
 };
 //user Signup logic
 const showSignupPage = (req, res) => {
@@ -49,7 +60,7 @@ const signup = async (req, res) => {
 };
 //post login logic
 const login = async (req, res) => {
-
+ res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
     const { email, password } = req.body;
 
     const user = await User.findOne({ email });
@@ -67,6 +78,7 @@ const login = async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
+        
         return res.render("user/login", {
             error: "Invalid email or password"
         });
@@ -91,6 +103,38 @@ const logout = (req, res) => {
 };
 
 
+const checkUserStatus = async (req, res) => {
+
+    if (!req.session.user) {
+        return res.status(401).json({
+            blocked: true,
+            message: "Your session has expired."
+        });
+    }
+
+    const user = await User.findById(req.session.user);
+
+    if (!user) {
+        return res.status(401).json({
+            blocked: true,
+            message: "Your account no longer exists."
+        });
+    }
+
+    if (user.isBlocked === true) {
+        return res.status(403).json({
+            blocked: true,
+            message: "Your account has been blocked by the administrator."
+        });
+    }
+
+    return res.status(200).json({
+        blocked: false
+    });
+};
+
+
+
 //exporting to connect controllers in routes files
 module.exports = {
     showLoginPage,
@@ -98,7 +142,8 @@ module.exports = {
     showHomePage,
     signup,
     login,
-    logout
+    logout,
+    checkUserStatus
 
 };
 

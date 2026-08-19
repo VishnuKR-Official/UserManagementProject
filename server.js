@@ -32,6 +32,10 @@ app.set("views", path.join(__dirname, "src", "views"));
 
 //setting built in middleware for form data parsing
 app.use(express.urlencoded({ extended: true }));
+//cache control
+const noCache = require("./src/middlewares/cacheMiddleware");
+app.use(noCache);
+
 //for using put and delete http methods
 app.use(methodOverride("_method"));
 
