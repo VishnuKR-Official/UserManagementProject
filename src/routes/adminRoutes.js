@@ -26,7 +26,7 @@ router.get("/edit-user/:id", isAdminAuthenticated, adminController.showEditUserP
 router.put("/edit-user/:id", isAdminAuthenticated, adminController.updateUser);
 
 //adding user delete routes
-router.delete("/delete-user/:id",isAdminAuthenticated, adminController.deleteUser);
+router.delete("/delete-user/:id", isAdminAuthenticated, adminController.deleteUser);
 //user blocking and unblocking 
 router.get(
     "/block-user/:id",

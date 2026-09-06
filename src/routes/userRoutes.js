@@ -26,7 +26,12 @@ router.get(
 router.post("/login", userController.login);
 router.post("/signup", userController.signup);
 
-
+//delete account feature route in my profile
+router.delete(
+    "/delete-account",
+    isAuthenticated,
+    userController.deleteAccount
+);
 
 // Logout
 router.get("/logout", userController.logout);

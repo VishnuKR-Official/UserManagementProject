@@ -48,7 +48,7 @@
                                 <input type="password" id="password" name="password" placeholder="Enter password"
                                     required>
 
-                               <span class="toggle-password" onclick="togglePassword('password')">👁</span>
+                                <span class="toggle-password" onclick="togglePassword('password')">👁</span>
                             </div>
 
                         </div>
@@ -69,18 +69,25 @@
 
                     </p>
 
+                    <div class="admin-login-option">
+                        <p>Are you an admin?</p>
+
+                        <a href="/admin/login" class="admin-login-link">
+                            Login as Admin
+                        </a>
+                    </div>
         </div>
 
     </div>
 
     <script src="/js/passwordToggle.js"></script>
     <script>
-    window.addEventListener("pageshow", function (event) {
-        if (event.persisted) {
-            window.location.replace("/");
-        }
-    });
-</script>
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+                window.location.replace("/");
+            }
+        });
+    </script>
 
 </body>
 

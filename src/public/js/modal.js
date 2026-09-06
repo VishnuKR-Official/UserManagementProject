@@ -5,7 +5,7 @@ function openModal(title, message, url, color) {
     document.getElementById("modalTitle").innerText = title;
     document.getElementById("modalMessage").innerText = message;
 
-  actionForm = url;
+    actionForm = url;
 
     const confirmBtn = document.getElementById("confirmBtn");
 

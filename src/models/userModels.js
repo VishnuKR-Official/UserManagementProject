@@ -26,6 +26,17 @@ const userSchema = new mongoose.Schema(
             default: "user"
         },
 
+        loginTime: {
+            type: Date,
+            default: null
+        },
+
+        lastLogin: {
+            type: Date,
+            default: null
+        },
+
+
         isBlocked: {
             type: Boolean,
             default: false

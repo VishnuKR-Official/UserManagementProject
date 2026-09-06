@@ -1,11 +1,20 @@
 //Protect the Admin Dashboard with an isAdminAuthenticated middleware so only logged-in admins can access /admin/dashboard.
 const isAdminAuthenticated = (req, res, next) => {
- res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+
+    // Valid admin session
     if (req.session.admin) {
         return next();
     }
 
-    res.redirect("/admin/login");
+    // Normal user is logged in
+    if (req.session.user) {
+        return res.status(403).render("error/unauthorized");
+    }
+
+    // Nobody logged in / session expired
+    return res.status(401).render("error/sessionExpired", {
+        loginUrl: "/admin/login"
+    });
 };
 
 module.exports = isAdminAuthenticated;

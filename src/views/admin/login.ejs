@@ -61,18 +61,26 @@
 
                     </form>
 
+                    <div class="user-login-option">
+                        <p>Not an admin?</p>
+
+                        <a href="/" class="user-login-link">
+                            Login as User
+                        </a>
+                    </div>
+
         </div>
 
     </div>
 
-   <script src="/js/passwordToggle.js"></script>
-   <script>
-    window.addEventListener("pageshow", function (event) {
-        if (event.persisted) {
-            window.location.replace("/admin/login");
-        }
-    });
-</script>
+    <script src="/js/passwordToggle.js"></script>
+    <script>
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+                window.location.replace("/admin/login");
+            }
+        });
+    </script>
 
 
 </body>

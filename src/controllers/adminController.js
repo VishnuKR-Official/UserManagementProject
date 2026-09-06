@@ -1,5 +1,4 @@
-const User = require("../models/userModels");
-const bcrypt = require("bcrypt");
+const adminService = require("../services/adminService");
 
 //admin login page template fetching logic
 const showAdminLoginPage = (req, res) => {
@@ -17,17 +16,23 @@ const showAdminLoginPage = (req, res) => {
     res.render("admin/login", { error: null });
 };
 //admin dashboard fetching logic
-const showDashboard = async (req, res) => {
-    const search = req.query.search || "";
+const showDashboard = async (req, res, next) => {
 
-    const users = await User.find({
-        role: "user",
-        name: { $regex: search, $options: "i" }
-    });
-   res.render("admin/Dashboard", {
-    users,
-    search
-});
+    try {
+
+        const search = req.query.search || "";
+
+        const users = await adminService.getUsers(search);
+
+        res.render("admin/Dashboard", {
+            users,
+            search
+        });
+
+    } catch (error) {
+
+        next(error);
+    }
 };
 
 //controller for adding new user by admin (new user adding business logic)
@@ -36,95 +41,141 @@ const showAddUserPage = (req, res) => {
 };
 //post add user page logic place holder
 const addUser = async (req, res) => {
-    const { name, email, password } = req.body;
-    if (!name || !email || !password) {
-        return res.send("All fields are required");
+
+    try {
+
+        await adminService.addUser(req.body);
+
+        res.redirect("/admin/dashboard");
+
+    } catch (error) {
+
+        return res.render("admin/addUser", {
+            error: error.message
+        });
     }
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-        return res.send("Email already exists");
-    }
-    const hashedPassword = await bcrypt.hash(password, 10);
-    await User.create({
-        name,
-        email,
-        password: hashedPassword,
-        role: "user"
-    });
-    res.redirect("/admin/dashboard");
 };
 
 //get user edit or update logics
-const showEditUserPage = async (req, res) => {
+const showEditUserPage = async (req, res, next) => {
 
-    const user = await User.findById(req.params.id);
+    try {
 
-    res.render("admin/editUser", { user });
+        const user = await adminService.getUserById(
+            req.params.id
+        );
+
+        res.render("admin/editUser", {
+            user
+        });
+
+    } catch (error) {
+
+        next(error);
+    }
 };
 
 //post userEditPage logic
-const updateUser = async (req, res) => {
+const updateUser = async (req, res, next) => {
 
-    const { name, email, password } = req.body;
+    try {
 
-    const updateData = { name, email };
+        await adminService.updateUser(
+            req.params.id,
+            req.body
+        );
 
-    if (password) {
-        updateData.password = await bcrypt.hash(password, 10);
+        res.redirect("/admin/dashboard");
+
+    } catch (error) {
+
+        next(error);
     }
-
-    await User.findByIdAndUpdate(req.params.id, updateData);
-
-    res.redirect("/admin/dashboard");
 };
 
 //user delete logic
-const deleteUser = async (req, res) => {
+const deleteUser = async (req, res, next) => {
 
-    await User.findByIdAndDelete(req.params.id);
+    try {
 
-    res.redirect("/admin/dashboard");
+        await adminService.deleteUser(
+            req.params.id
+        );
+
+        res.redirect("/admin/dashboard");
+
+    } catch (error) {
+
+        next(error);
+    }
 };
-
 //blocking and unblocking user
 
-const blockUser = async (req, res) => {
+const blockUser = async (req, res, next) => {
 
-    await User.findByIdAndUpdate(req.params.id, {
-        isBlocked: true
-    });
+    try {
 
-    res.redirect("/admin/dashboard");
+        await adminService.blockUser(
+            req.params.id
+        );
+
+        res.redirect("/admin/dashboard");
+
+    } catch (error) {
+
+        next(error);
+    }
 };
 
-const unblockUser = async (req, res) => {
 
-    await User.findByIdAndUpdate(req.params.id, {
-        isBlocked: false
-    });
+const unblockUser = async (req, res, next) => {
 
-    res.redirect("/admin/dashboard");
+    try {
+
+        await adminService.unblockUser(
+            req.params.id
+        );
+
+        res.redirect("/admin/dashboard");
+
+    } catch (error) {
+
+        next(error);
+    }
 };
 
 // login logic of admin
 
-const login = async (req, res) => {
- res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
-    const { email, password } = req.body;
+const login = async (req, res, next) => {
 
-    const admin = await User.findOne({ email, role: "admin" });
+    try {
 
-    if (!admin) {
-        return res.status(403).render("error/unauthorized");
+        res.set(
+            "Cache-Control",
+            "no-store, no-cache, must-revalidate, private"
+        );
+
+        const { email, password } = req.body;
+
+        const admin = await adminService.loginAdmin(
+            email,
+            password
+        );
+
+        req.session.admin = admin._id;
+
+        res.redirect("/admin/dashboard");
+
+    } catch (error) {
+
+        if (error.code === "INVALID_CREDENTIALS") {
+            return res.status(401).render("admin/login", {
+                error: "Invalid email or password"
+            });
+        }
+
+        next(error);
     }
-
-    const isMatch = await bcrypt.compare(password, admin.password);
-
-    if (!isMatch) {
-        return res.status(403).render("error/unauthorized");
-    }
-    req.session.admin = admin._id;
-    res.redirect("/admin/dashboard");
 };
 
 //admin logout logic

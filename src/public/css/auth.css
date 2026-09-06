@@ -139,31 +139,73 @@ a {
     font-weight: bold;
 
 }
-.error-message{
-    color:#dc2626;
-    background:#fee2e2;
-    border:1px solid #fca5a5;
-    padding:10px;
-    margin-bottom:15px;
-    border-radius:6px;
-    text-align:center;
-    font-weight:600;
+
+.error-message {
+    color: #dc2626;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
 }
 
-.password-box{
-    position:relative;
+.password-box {
+    position: relative;
 }
 
-.password-box input{
-    width:100%;
-    padding-right:45px;
+.password-box input {
+    width: 100%;
+    padding-right: 45px;
 }
 
-.toggle-password{
-    position:absolute;
-    right:15px;
-    top:50%;
-    transform:translateY(-50%);
-    cursor:pointer;
-    user-select:none;
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    user-select: none;
+}
+
+.admin-login-option {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.admin-login-option p {
+    margin-bottom: 8px;
+    color: #666;
+}
+
+.admin-login-link {
+    color: #3498db;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.admin-login-link:hover {
+    text-decoration: underline;
+}
+
+
+.user-login-option {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.user-login-option p {
+    margin-bottom: 8px;
+    color: #666;
+}
+
+.user-login-link {
+    color: #3498db;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.user-login-link:hover {
+    text-decoration: underline;
 }
