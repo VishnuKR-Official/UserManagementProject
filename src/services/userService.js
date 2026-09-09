@@ -15,6 +15,7 @@ const signupUser = async (userData) => {
     const name = userData.name.trim();
     const email = userData.email.trim().toLowerCase();
     const password = userData.password;
+      const confirmPassword = userData.confirmPassword;
 
 
     // Validation

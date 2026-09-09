@@ -14,8 +14,13 @@ const showLoginPage = (req, res) => {
         "no-store, no-cache, must-revalidate, private"
     );
 
+    const success = req.session.success;
+
+    delete req.session.success;
+
     res.render("user/login", {
-        error: null
+        error: null,
+        success
     });
 };
 
@@ -55,7 +60,12 @@ const signup = async (req, res) => {
 
     try {
 
-        await userService.signupUser(req.body);
+        const user = await userService.signupUser(req.body);
+        
+        //logging
+        console.log(`User signup successful: ${user.email}`);
+
+        req.session.success = "Account created successfully. Please login.";
 
         res.redirect("/");
 

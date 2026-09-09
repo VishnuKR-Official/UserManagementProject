@@ -12,6 +12,7 @@ const adminRoutes = require("./src/routes/adminRoutes");
 
 const noCache = require("./src/middlewares/cacheMiddleware");
 const errorMiddleware = require("./src/middlewares/errorMiddleware");
+const logger = require("./src/middlewares/loggerMiddleware");
 
 const app = express();
 const PORT = process.env.PORT;
@@ -23,6 +24,11 @@ const PORT = process.env.PORT;
 
 connectDB();
 
+// ===============================
+// LOGGER
+// ===============================
+
+app.use(logger);
 
 // ===============================
 // SESSION

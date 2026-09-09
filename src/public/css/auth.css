@@ -209,3 +209,20 @@ a {
 .user-login-link:hover {
     text-decoration: underline;
 }
+
+.success-message {
+    color: #27ae60;
+    background: #eafaf1;
+    border: 1px solid #27ae60;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.field-error {
+    display: block;
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+}
