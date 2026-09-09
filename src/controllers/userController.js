@@ -15,13 +15,17 @@ const showLoginPage = (req, res) => {
     );
 
     const success = req.session.success;
-
-    delete req.session.success;
+     delete req.session.success;
 
     res.render("user/login", {
-        error: null,
-        success
+        email: "",
+        emailError: "",
+        passwordError: "",
+        success: req.session.success || ""
     });
+   
+
+
 };
 
 
@@ -61,7 +65,7 @@ const signup = async (req, res) => {
     try {
 
         const user = await userService.signupUser(req.body);
-        
+
         //logging
         console.log(`User signup successful: ${user.email}`);
 
@@ -105,10 +109,29 @@ const login = async (req, res) => {
 
 
     } catch (error) {
+        if (error.code === "INVALID_EMAIL") {
+            return res.render("user/login", {
+                email: req.body.email,
+                emailError: error.message,
+                passwordError: "",
+                 success: ""
+            });
+        }
 
-        res.render("user/login", {
-            error: error.message
-        });
+        if (error.code === "INVALID_PASSWORD") {
+            return res.render("user/login", {
+                email: req.body.email,
+                emailError: "",
+                passwordError: error.message,
+                 success: ""
+            });
+        }
+      return res.render("user/login", {
+        email: req.body.email,
+        emailError: "",
+        passwordError: "",
+        success: ""
+    });
     }
 };
 

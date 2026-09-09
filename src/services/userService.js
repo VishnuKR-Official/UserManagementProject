@@ -63,10 +63,12 @@ const loginUser = async (email, password) => {
     const user = await User.findOne({ email });
 
 
+ // Email validation
     if (!user) {
-        throw new Error("Invalid email or password");
+        const error = new Error("Email not registered");
+        error.code = "INVALID_EMAIL";
+        throw error;
     }
-
 
     if (user.isBlocked) {
         const error = new Error(
@@ -79,17 +81,20 @@ const loginUser = async (email, password) => {
     }
 
 
-    // Compare password
+    // Compare password or
 
+    // Password validation
     const isMatch = await bcrypt.compare(
         password,
         user.password
     );
 
-
     if (!isMatch) {
-        throw new Error("Invalid email or password");
+        const error = new Error("Incorrect password");
+        error.code = "INVALID_PASSWORD";
+        throw error;
     }
+
 
 
     // Update login time
