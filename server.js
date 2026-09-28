@@ -69,6 +69,7 @@ app.use(express.json());
 
 app.use(methodOverride("_method"));
 
+// TODO:add character changes
 
 // ===============================
 // STATIC FILES

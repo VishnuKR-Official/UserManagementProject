@@ -2,17 +2,30 @@ const signupForm = document.getElementById("signupForm");
 
 signupForm.addEventListener("submit", function (event) {
 
-    const name = document.getElementById("name");
-    const nameError = document.getElementById("nameError");
+    // Every submission starts fresh
+    let isValid = true;
 
-    // Clear previous error
+    // GET ELEMENTS
+    const name = document.getElementById("name");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const confirmPasswordError =
+        document.getElementById("confirmPasswordError");
+
+
+    // CLEAR PREVIOUS ERRORS
     nameError.textContent = "";
     emailError.textContent = "";
+    passwordError.textContent = "";
+    confirmPasswordError.textContent = "";
 
-    // =========================
-    // NAME VALIDATION
-    // =========================
 
+    // NAME
     if (name.value.trim() === "") {
 
         nameError.textContent = "Name is required";
@@ -20,14 +33,14 @@ signupForm.addEventListener("submit", function (event) {
 
     } else if (name.value.trim().length < 2) {
 
-        nameError.textContent = "Name must be at least 2 characters";
+        nameError.textContent =
+            "Name must be at least 2 characters";
+
         isValid = false;
     }
 
-    // =========================
-    // EMAIL VALIDATION
-    // =========================
 
+    // EMAIL
     if (email.value.trim() === "") {
 
         emailError.textContent = "Email is required";
@@ -35,21 +48,19 @@ signupForm.addEventListener("submit", function (event) {
 
     } else if (!email.validity.valid) {
 
-        emailError.textContent = "Enter a valid email address";
+        emailError.textContent =
+            "Enter a valid email address";
+
         isValid = false;
     }
 
-    // =========================
-    // PASSWORD VALIDATION
-    // =========================
-    const password = document.getElementById("password");
-    const passwordError = document.getElementById("passwordError");
 
-    passwordError.textContent = "";
-
+    // PASSWORD
     if (password.value === "") {
 
-        passwordError.textContent = "Password is required";
+        passwordError.textContent =
+            "Password is required";
+
         isValid = false;
 
     } else if (password.value.length < 8) {
@@ -88,10 +99,26 @@ signupForm.addEventListener("submit", function (event) {
         isValid = false;
     }
 
-    // Stop form submission
 
+    // CONFIRM PASSWORD
+    if (confirmPassword.value === "") {
+
+        confirmPasswordError.textContent =
+            "Please confirm your password";
+
+        isValid = false;
+
+    } else if (confirmPassword.value !== password.value) {
+
+        confirmPasswordError.textContent =
+            "Passwords do not match";
+
+        isValid = false;
+    }
+
+
+    // STOP FORM IF INVALID
     if (!isValid) {
         event.preventDefault();
     }
-
 });
